@@ -1,0 +1,11 @@
+[package]
+name = "sineflow-api"
+version = "1.2.0"
+edition = "2021"
+description = "Plugin API for SineFlow — FFI-safe types and macros for external node DLLs"
+license = "MIT"
+
+[dependencies]
+# Minimal dependencies — this crate must be lightweight
+# so plugin authors don't inherit the full sineflow dependency tree.
+paste = "1"  # identifier concatenation for the sineflow_node! macro

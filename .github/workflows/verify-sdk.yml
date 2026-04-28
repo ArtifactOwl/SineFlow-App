@@ -1,0 +1,28 @@
+name: Verify SDK & Examples
+
+on:
+  push:
+    paths:
+      - 'sdk/**'
+      - '.github/workflows/verify-sdk.yml'
+  pull_request:
+    paths:
+      - 'sdk/**'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check SDK
+        working-directory: sdk/sineflow-api
+        run: cargo check
+      - name: Check examples
+        run: |
+          for dir in sdk/examples/*/; do
+            if [ -f "$dir/Cargo.toml" ]; then
+              echo "Checking $dir"
+              (cd "$dir" && cargo check)
+            fi
+          done

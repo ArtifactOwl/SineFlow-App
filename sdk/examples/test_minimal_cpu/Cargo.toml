@@ -1,0 +1,13 @@
+[workspace]
+
+[package]
+name = "test-minimal-cpu"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+sineflow-api = { path = "../../sineflow-api" }
+paste = "1"

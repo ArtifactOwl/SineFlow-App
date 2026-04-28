@@ -1,0 +1,18 @@
+# Build artifacts
+target/
+**/*.rs.bk
+Cargo.lock                       # public examples don't lock; SDK does
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local
+crashes/
+logs/
+settings.json
